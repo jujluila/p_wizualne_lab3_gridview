@@ -68,6 +68,7 @@
             comboBox1.Name = "comboBox1";
             comboBox1.Size = new Size(151, 28);
             comboBox1.TabIndex = 3;
+            comboBox1.SelectedIndexChanged += comboBox1_SelectedIndexChanged;
             // 
             // button1
             // 
@@ -77,6 +78,7 @@
             button1.TabIndex = 4;
             button1.Text = "Anuluj";
             button1.UseVisualStyleBackColor = true;
+            button1.Click += button1_Click;
             // 
             // button2
             // 
@@ -86,7 +88,7 @@
             button2.TabIndex = 5;
             button2.Text = "Zatwierdź";
             button2.UseVisualStyleBackColor = true;
-  
+            button2.Click += button2_Click;
             // 
             // label1
             // 

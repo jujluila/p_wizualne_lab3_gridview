@@ -42,14 +42,15 @@
             dataGridView1.Location = new Point(29, 29);
             dataGridView1.Name = "dataGridView1";
             dataGridView1.RowHeadersWidth = 51;
-            dataGridView1.Size = new Size(308, 216);
+            dataGridView1.Size = new Size(481, 216);
             dataGridView1.TabIndex = 0;
+            dataGridView1.CellContentClick += dataGridView1_CellContentClick;
             // 
             // button1
             // 
-            button1.Location = new Point(368, 75);
+            button1.Location = new Point(540, 59);
             button1.Name = "button1";
-            button1.Size = new Size(139, 42);
+            button1.Size = new Size(139, 62);
             button1.TabIndex = 1;
             button1.Text = "Dodaj";
             button1.UseVisualStyleBackColor = true;
@@ -57,36 +58,39 @@
             // 
             // button2
             // 
-            button2.Location = new Point(368, 146);
+            button2.Location = new Point(540, 156);
             button2.Name = "button2";
-            button2.Size = new Size(139, 45);
+            button2.Size = new Size(139, 62);
             button2.TabIndex = 2;
             button2.Text = "Usuń";
             button2.UseVisualStyleBackColor = true;
+            button2.Click += button2_Click;
             // 
             // button3
             // 
-            button3.Location = new Point(29, 280);
+            button3.Location = new Point(111, 270);
             button3.Name = "button3";
-            button3.Size = new Size(195, 51);
+            button3.Size = new Size(212, 61);
             button3.TabIndex = 3;
             button3.Text = "Zapisz do .csv";
             button3.UseVisualStyleBackColor = true;
+            button3.Click += button3_Click;
             // 
             // button4
             // 
-            button4.Location = new Point(266, 280);
+            button4.Location = new Point(383, 270);
             button4.Name = "button4";
-            button4.Size = new Size(195, 51);
+            button4.Size = new Size(212, 61);
             button4.TabIndex = 4;
             button4.Text = "Odczyt z .csv";
             button4.UseVisualStyleBackColor = true;
+            button4.Click += button4_Click;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(524, 348);
+            ClientSize = new Size(725, 348);
             Controls.Add(button4);
             Controls.Add(button3);
             Controls.Add(button2);
