@@ -1,5 +1,7 @@
 using System.Data;
 using System.IO;
+using System.Text.Json;
+using System.Collections.Generic;
 
 namespace p_wizualne_lab3_gridview
 {
@@ -144,6 +146,42 @@ namespace p_wizualne_lab3_gridview
                 LoadCSVToDataGridView(openFileDialog1.FileName);
             }
 
+        }
+
+        private void button5_Click(object sender, EventArgs e)
+        {
+            List<Osoba> listaOsob = new List<Osoba>();
+
+            // Pobieranie danych z DataGridView
+            foreach (DataGridViewRow row in dataGridView1.Rows)
+            {
+                if (!row.IsNewRow && row.Cells[1].Value != null)
+                {
+                    listaOsob.Add(new Osoba
+                    {
+                        Imie = row.Cells[1].Value?.ToString() ?? "",
+                        Nazwisko = row.Cells[2].Value?.ToString() ?? "",
+                        Wiek = row.Cells[3].Value?.ToString() ?? "",
+                        Stanowisko = row.Cells[4].Value?.ToString() ?? ""
+                    });
+                }
+            }
+
+            // Otwieranie okienka do wyboru miejsca zapisu pliku
+            SaveFileDialog saveFileDialog = new SaveFileDialog();
+            saveFileDialog.Filter = "Pliki JSON (*.json)|*.json|Wszystkie pliki (*.*)|*.*";
+            saveFileDialog.Title = "Wybierz lokalizację zapisu pliku JSON";
+
+            if (saveFileDialog.ShowDialog() == DialogResult.OK && saveFileDialog.FileName != "")
+            {
+                // Serializacja do JSON z opcją formatowania (ładne wcięcia)
+                var opcje = new JsonSerializerOptions { WriteIndented = true };
+                string jsonString = JsonSerializer.Serialize(listaOsob, opcje);
+
+                File.WriteAllText(saveFileDialog.FileName, jsonString);
+
+                MessageBox.Show("Dane zostały zserializowane do pliku JSON.", "Sukces", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
         }
     }
 }
