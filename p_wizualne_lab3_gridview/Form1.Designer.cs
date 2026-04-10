@@ -33,6 +33,7 @@
             button2 = new Button();
             button3 = new Button();
             button4 = new Button();
+            button5 = new Button();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             SuspendLayout();
             // 
@@ -68,7 +69,7 @@
             // 
             // button3
             // 
-            button3.Location = new Point(111, 270);
+            button3.Location = new Point(12, 270);
             button3.Name = "button3";
             button3.Size = new Size(212, 61);
             button3.TabIndex = 3;
@@ -78,7 +79,7 @@
             // 
             // button4
             // 
-            button4.Location = new Point(383, 270);
+            button4.Location = new Point(251, 270);
             button4.Name = "button4";
             button4.Size = new Size(212, 61);
             button4.TabIndex = 4;
@@ -86,11 +87,22 @@
             button4.UseVisualStyleBackColor = true;
             button4.Click += button4_Click;
             // 
+            // button5
+            // 
+            button5.Location = new Point(488, 270);
+            button5.Name = "button5";
+            button5.Size = new Size(212, 61);
+            button5.TabIndex = 5;
+            button5.Text = "Zapisz do XML";
+            button5.UseVisualStyleBackColor = true;
+            button5.Click += button5_Click;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(725, 348);
+            Controls.Add(button5);
             Controls.Add(button4);
             Controls.Add(button3);
             Controls.Add(button2);
@@ -109,5 +121,6 @@
         private Button button2;
         private Button button3;
         private Button button4;
+        private Button button5;
     }
 }

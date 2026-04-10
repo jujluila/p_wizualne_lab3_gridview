@@ -1,5 +1,7 @@
 using System.Data;
 using System.IO;
+using System.Xml.Serialization;
+using System.Collections.Generic;
 
 namespace p_wizualne_lab3_gridview
 {
@@ -108,7 +110,7 @@ namespace p_wizualne_lab3_gridview
             if (!File.Exists(filePath))
             {
                 MessageBox.Show("Plik CSV nie istnieje.", "Błąd", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                    return;
+                return;
             }
             // Odczytaj zawartość pliku CSV
             string[] lines = File.ReadAllLines(filePath);
@@ -145,5 +147,40 @@ namespace p_wizualne_lab3_gridview
             }
 
         }
+
+        private void button5_Click(object sender, EventArgs e)
+        {
+            List<Osoba> listaOsob = new List<Osoba>();
+
+            foreach (DataGridViewRow row in dataGridView1.Rows)
+            {
+                if (!row.IsNewRow && row.Cells[1].Value != null)
+                {
+                    listaOsob.Add(new Osoba
+                    {
+                        Imie = row.Cells[1].Value?.ToString() ?? "",
+                        Nazwisko = row.Cells[2].Value?.ToString() ?? "",
+                        Wiek = row.Cells[3].Value?.ToString() ?? "",
+                        Stanowisko = row.Cells[4].Value?.ToString() ?? ""
+                    });
+                }
+            }
+
+            SaveFileDialog saveFileDialog = new SaveFileDialog();
+            saveFileDialog.Filter = "Pliki XML (*.xml)|*.xml|Wszystkie pliki (*.*)|*.*";
+            saveFileDialog.Title = "Wybierz lokalizację zapisu pliku XML";
+
+            if (saveFileDialog.ShowDialog() == DialogResult.OK && saveFileDialog.FileName != "")
+            {
+                XmlSerializer serializer = new XmlSerializer(typeof(List<Osoba>));
+                using (TextWriter writer = new StreamWriter(saveFileDialog.FileName))
+                {
+                    serializer.Serialize(writer, listaOsob);
+                }
+                MessageBox.Show("Dane zostały zserializowane do pliku XML.", "Sukces", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+        }
+
+       
     }
 }
